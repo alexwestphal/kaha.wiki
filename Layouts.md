@@ -1,5 +1,3 @@
-Layouts
-=======
 
 ```kotlin
 object SimpleLayout: Layout() {
