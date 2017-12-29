@@ -1,5 +1,3 @@
-## Parameter Access
-
 Request parameters are available through typed accessors
 
 ```kotlin
