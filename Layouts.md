@@ -1,6 +1,6 @@
 
 ```kotlin
-object SimpleLayout: Layout() {
+class SimpleLayout(pageTitle: String): Layout() {
 
     override val render: LayoutRender = {
         html {
@@ -12,8 +12,8 @@ object SimpleLayout: Layout() {
                 div("header") {  }
                 div("sidebar") {  }
                 div("main") {
-                    // Inject the page into the layout
-                    pageContent()
+                    // Inject the block into the layout
+                    blockContent()
                 }
                 div("footer") {  }
             }
@@ -22,8 +22,12 @@ object SimpleLayout: Layout() {
 }
 
 // Using the layout
-override fun get() = Page(SimpleLayout, title = "Some Page") { 
-
+override fun get() = Handler {
+    SimpleLayout("Some Page").renderBlock { 
+        div("message") {
+            +"Hello World"
+        }
+    }
 }
 ```
 
